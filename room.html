@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Hotels - Бронирование</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Основные стили для страницы бронирования в стиле главной */
+        .booking-page {
+            background: var(--white);
+        }
+        
+        .booking-page .header {
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        /* Hero Section для бронирования */
+        .booking-hero {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            margin-top: 100px;
+        }
+        
+        .booking-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('images/mane page.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+        
+        .booking-hero-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .booking-hero-text {
+            max-width: 1680px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .booking-hero-title {
+            font-size: 96px;
+            font-family: 'Novelist', 'Georgia', serif;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        
+        .booking-hero-subtitle {
+            font-size: 32px;
+            color: var(--white);
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        /* Основной контент бронирования */
+        .booking-main-content {
+            padding: 120px 0;
+        }
+        
+        .booking-container {
+            max-width: 1680px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Стили для главной формы бронирования в стиле Why Aura Section */
+        .booking-main-form {
+            background: var(--primary-color);
+            border-radius: 60px;
+            padding: 60px;
+            margin-bottom: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .booking-main-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, 
+                var(--secondary-color) 0%, 
+                #fff 50%, 
+                var(--secondary-color) 100%);
+        }
+        
+        .booking-form-title {
+            color: var(--white);
+            font-size: 64px;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+        
+        .booking-form-subtitle {
+            color: var(--white);
+            font-size: 24px;
+            font-weight: 300;
+            opacity: 0.8;
+            margin-bottom: 50px;
+        }
+        
+        /* Сетка формы в стиле features-grid */
+        .booking-form-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .booking-form-group {
+            background: transparent;
+            border-radius: 30px;
+            outline: 1px solid rgba(255, 255, 255, 0.3);
+            outline-offset: -1px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .booking-form-group:hover {
+            outline-color: var(--white);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-5px);
+        }
+        
+        .booking-form-group.focused {
+            outline-color: var(--white);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .booking-form-label {
+            display: block;
+            color: var(--white);
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .booking-form-label i {
+            font-size: 20px;
+            opacity: 0.7;
+        }
+        
+        .booking-form-input,
+        .booking-form-select {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-size: 28px;
+            font-family: 'Montserrat', sans-serif;
+            padding: 0;
+            outline: none;
+        }
+        
+        .booking-form-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .booking-form-select {
+            appearance: none;
+            cursor: pointer;
+        }
+        
+        .booking-form-select-wrapper {
+            position: relative;
+        }
+        
+        .booking-form-select-wrapper::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            pointer-events: none;
+        }
+        
+        .booking-form-date-range {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .date-divider {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 24px;
+        }
+        
+        /* Счетчики в стиле главной страницы */
+        .booking-form-counter {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .counter-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--white);
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .counter-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .counter-value {
+            color: var(--white);
+            font-size: 28px;
+            font-weight: 500;
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        /* Кнопка поиска в стиле главной */
+        .booking-form-actions {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .booking-search-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 80px;
+            background: var(--white);
+            color: var(--primary-color);
+            font-size: 28px;
+            font-weight: 500;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .booking-search-btn:hover {
+            background: var(--secondary-color);
+            color: var(--white);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .booking-search-btn i {
+            transition: transform 0.3s ease;
+        }
+        
+        .booking-search-btn:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Секция с результатами поиска в стиле Services Section */
+        .search-results-section {
+            margin-bottom: 120px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-size: 96px;
+            font-family: 'Novelist', 'Georgia', serif;
+            color: var(--text-color);
+        }
+        
+        .results-count {
+            font-size: 24px;
+            color: var(--gray-dark);
+        }
+        
+        .results-count strong {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        /* Карточки номеров в стиле room-card */
+        .rooms-results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .room-result-card {
+            background: var(--gray-light);
+            border-radius: 60px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .room-result-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+        
+        .room-result-card.featured {
+            border: 3px solid var(--secondary-color);
+        }
+        
+        .room-image-container {
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .room-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .room-result-card:hover .room-image {
+            transform: scale(1.05);
+        }
+        
+        .room-content {
+            padding: 40px;
+        }
+        
+        .room-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .room-title {
+            font-size: 40px;
+            font-family: 'Novelist', 'Georgia', serif;
+            color: var(--text-color);
+        }
+        
+        .room-price {
+            font-size: 36px;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+        
+        .room-price-period {
+            font-size: 18px;
+            color: var(--gray-dark);
+        }
+        
+        .room-description {
+            font-size: 20px;
+            color: var(--text-color);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .room-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .room-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            color: var(--text-color);
+            background: rgba(255, 255, 255, 0.5);
+            padding: 8px 16px;
+            border-radius: 30px;
+        }
+        
+        .room-feature i {
+            color: var(--secondary-color);
+        }
+        
+        .room-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .room-select-btn {
+            padding: 15px 40px;
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .room-select-btn:hover {
+            background: #1a2a7a;
+            transform: translateY(-2px);
+        }
+        
+        .room-select-btn.selected {
+            background: #4CAF50;
+        }
+        
+        .room-details-link {
+            color: var(--primary-color);
+            font-size: 18px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .room-details-link:hover {
+            color: var(--secondary-color);
+            gap: 12px;
+        }
+        
+        /* Боковая панель выбранных номеров в стиле FAQ */
+        .booking-sidebar {
+            background: var(--gray-medium);
+            border-radius: 60px;
+            padding: 50px;
+            margin-top: 60px;
+        }
+        
+        .sidebar-title {
+            font-size: 48px;
+            font-family: 'Novelist', 'Georgia', serif;
+            color: var(--text-color);
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--gray-dark);
+        }
+        
+        .selected-rooms-list {
+            margin-bottom: 40px;
+        }
+        
+        .selected-room-item {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .selected-room-info h4 {
+            font-size: 22px;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+        
+        .selected-room-price {
+            font-size: 24px;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        .remove-room-btn {
+            background: none;
+            border: none;
+            color: var(--gray-dark);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .remove-room-btn:hover {
+            color: #f44336;
+            transform: scale(1.2);
+        }
+        
+        .booking-summary {
+            background: var(--primary-color);
+            border-radius: 40px;
+            padding: 40px;
+            color: var(--white);
+            margin-top: 40px;
+        }
+        
+        .summary-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .summary-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .summary-label {
+            font-size: 20px;
+            opacity: 0.8;
+        }
+        
+        .summary-value {
+            font-size: 24px;
+            font-weight: 500;
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .total-label {
+            font-size: 28px;
+        }
+        
+        .total-price {
+            font-size: 48px;
+            font-weight: 600;
+        }
+        
+        .confirm-booking-btn {
+            width: 100%;
+            padding: 25px;
+            background: var(--white);
+            color: var(--primary-color);
+            font-size: 24px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .confirm-booking-btn:hover:not(:disabled) {
+            background: var(--secondary-color);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .confirm-booking-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Секция преимуществ в стиле Why Aura */
+        .booking-benefits {
+            background: var(--primary-color);
+            border-radius: 60px;
+            padding: 80px 60px;
+            margin-bottom: 120px;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        
+        .benefit-card {
+            text-align: center;
+            padding: 40px;
+            transition: transform 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+        }
+        
+        .benefit-icon i {
+            font-size: 36px;
+            color: var(--white);
+        }
+        
+        .benefit-title {
+            color: var(--white);
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        
+        .benefit-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 1400px) {
+            .booking-form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .rooms-results-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .booking-hero-title {
+                font-size: 48px;
+            }
+            
+            .booking-hero-subtitle {
+                font-size: 24px;
+            }
+            
+            .booking-form-title {
+                font-size: 48px;
+            }
+            
+            .section-title {
+                font-size: 48px;
+            }
+            
+            .booking-form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .rooms-results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .room-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .room-actions {
+                flex-direction: column;
+                gap: 20px;
+                align-items: stretch;
+            }
+            
+            .room-select-btn {
+                width: 100%;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .booking-hero {
+                height: 300px;
+            }
+            
+            .booking-hero-title {
+                font-size: 36px;
+            }
+            
+            .booking-main-form {
+                padding: 40px 30px;
+                border-radius: 40px;
+            }
+            
+            .booking-form-title {
+                font-size: 36px;
+            }
+            
+            .booking-form-subtitle {
+                font-size: 18px;
+            }
+            
+            .booking-form-input,
+            .booking-form-select {
+                font-size: 24px;
+            }
+            
+            .booking-search-btn {
+                padding: 15px 50px;
+                font-size: 20px;
+            }
+            
+            .booking-sidebar {
+                padding: 30px 25px;
+                border-radius: 40px;
+            }
+            
+            .sidebar-title {
+                font-size: 36px;
+            }
+            
+            .selected-room-item {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .booking-benefits {
+                padding: 60px 30px;
+                border-radius: 40px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .booking-hero-title {
+                font-size: 28px;
+            }
+            
+            .booking-hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .booking-main-form {
+                padding: 30px 20px;
+                border-radius: 30px;
+            }
+            
+            .booking-form-title {
+                font-size: 28px;
+            }
+            
+            .booking-form-group {
+                padding: 20px;
+            }
+            
+            .booking-form-input,
+            .booking-form-select {
+                font-size: 20px;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+            
+            .room-content {
+                padding: 25px;
+            }
+            
+            .room-title {
+                font-size: 28px;
+            }
+            
+            .room-price {
+                font-size: 28px;
+            }
+            
+            .total-price {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body class="booking-page">
+    <!-- Header (такой же как на главной) -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Aura hotels</div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <div class="nav-dropdown">
+                        <a href="#" class="nav-link">Отели</a>
+                        <div class="dropdown-icon">
+                            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                                <path d="M13.3744 13.3744L1 1.00001M13.3744 13.3744H2.76777M13.3744 13.3744V2.76777" stroke="black" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-item">г. Москва</div>
+                            <div class="dropdown-item">г. Санкт-Петербург</div>
+                            <div class="dropdown-item">г. Самара</div>
+                            <div class="dropdown-item">г. Екатеринбург</div>
+                        </div>
+                    </div>
+                    <a href="#" class="nav-link active">Номера</a>
+                    <div class="nav-dropdown">
+                        <a href="#" class="nav-link">Услуги</a>
+                        <div class="dropdown-icon">
+                            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                                <path d="M13.3743 13.3744L0.999977 1M13.3743 13.3744V2.76777M13.3743 13.3744H2.76774" stroke="black" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-item">SPA-центр</div>
+                            <div class="nav-link">Ресторан</div>
+                            <div class="dropdown-item">Конференц-зал</div>
+                            <div class="dropdown-item">Трансфер</div>
+                        </div>
+                    </div>
+                    <a href="index.html#contact" class="nav-link">Контакты</a>
+                </nav>
+                <div class="header-right">
+                    <a href="profile.html" class="account-link">Личный кабинет</a>
+                    <button class="mobile-menu-btn">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section для бронирования -->
+    <section class="booking-hero">
+        <div class="booking-hero-bg"></div>
+        <div class="booking-hero-content">
+            <div class="booking-hero-text">
+                <h1 class="booking-hero-title">Бронирование номера</h1>
+                <p class="booking-hero-subtitle">Найдите идеальный номер для вашего пребывания</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основной контент бронирования -->
+    <main class="booking-main-content">
+        <div class="booking-container">
+            <!-- Главная форма поиска -->
+            <section class="booking-main-form">
+                <h2 class="booking-form-title">Найти номер</h2>
+                <p class="booking-form-subtitle">Введите параметры для поиска доступных номеров</p>
+                
+                <form id="bookingMainForm" class="booking-form-grid">
+                    <!-- Город -->
+                    <div class="booking-form-group" id="cityGroup">
+                        <label class="booking-form-label">
+                            <i class="fas fa-city"></i>
+                            Город
+                        </label>
+                        <div class="booking-form-select-wrapper">
+                            <select class="booking-form-select" id="citySelect">
+                                <option value="">Выберите город</option>
+                                <option value="moscow">г. Москва</option>
+                                <option value="spb">г. Санкт-Петербург</option>
+                                <option value="samara">г. Самара</option>
+                                <option value="ekb">г. Екатеринбург</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Даты проживания -->
+                    <div class="booking-form-group" id="datesGroup">
+                        <label class="booking-form-label">
+                            <i class="fas fa-calendar-alt"></i>
+                            Даты проживания
+                        </label>
+                        <div class="booking-form-date-range">
+                            <input type="date" class="booking-form-input" id="checkinDate" placeholder="Заезд">
+                            <span class="date-divider">—</span>
+                            <input type="date" class="booking-form-input" id="checkoutDate" placeholder="Выезд">
+                        </div>
+                    </div>
+                    
+                    <!-- Количество гостей -->
+                    <div class="booking-form-group" id="guestsGroup">
+                        <label class="booking-form-label">
+                            <i class="fas fa-user-friends"></i>
+                            Гости
+                        </label>
+                        <div class="booking-form-counter">
+                            <button type="button" class="counter-btn minus-btn" data-target="adults">-</button>
+                            <span class="counter-value" id="adultsCount">2</span> взрослых
+                            <button type="button" class="counter-btn plus-btn" data-target="adults">+</button>
+                        </div>
+                        <div class="booking-form-counter" style="margin-top: 15px;">
+                            <button type="button" class="counter-btn minus-btn" data-target="children">-</button>
+                            <span class="counter-value" id="childrenCount">0</span> детей
+                            <button type="button" class="counter-btn plus-btn" data-target="children">+</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Тип номера -->
+                    <div class="booking-form-group" id="roomTypeGroup">
+                        <label class="booking-form-label">
+                            <i class="fas fa-bed"></i>
+                            Тип номера
+                        </label>
+                        <div class="booking-form-select-wrapper">
+                            <select class="booking-form-select" id="roomTypeSelect">
+                                <option value="all">Все типы</option>
+                                <option value="standard">Стандарт</option>
+                                <option value="comfort">Комфорт</option>
+                                <option value="luxury">Люкс</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+                
+                <div class="booking-form-actions">
+                    <button type="button" class="booking-search-btn" id="searchBtn">
+                        Найти номера
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Результаты поиска -->
+            <section class="search-results-section" id="resultsSection" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">Доступные номера</h2>
+                    <div class="results-count">Найдено: <strong id="roomsFound">0</strong> номеров</div>
+                </div>
+                
+                <div class="rooms-results-grid" id="roomsGrid">
+                    <!-- Номера будут загружены здесь через JavaScript -->
+                </div>
+            </section>
+            
+            <!-- Секция преимуществ -->
+            <section class="booking-benefits">
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="benefit-title">Безопасное бронирование</h3>
+                        <p class="benefit-description">Ваши данные защищены современными технологиями шифрования</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="benefit-title">Бесплатная отмена</h3>
+                        <p class="benefit-description">Отмените бронирование бесплатно за 48 часов до заезда</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3 class="benefit-title">Поддержка 24/7</h3>
+                        <p class="benefit-description">Наша команда поддержки всегда готова помочь вам</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Боковая панель с выбранными номерами -->
+            <div class="booking-sidebar" id="bookingSidebar" style="display: none;">
+                <h2 class="sidebar-title">Ваше бронирование</h2>
+                
+                <div class="selected-rooms-list" id="selectedRoomsList">
+                    <!-- Выбранные номера будут здесь -->
+                </div>
+                
+                <div class="booking-summary">
+                    <h3 class="summary-title">Сводка бронирования</h3>
+                    
+                    <div class="summary-details">
+                        <div class="summary-item">
+                            <span class="summary-label">Количество ночей</span>
+                            <span class="summary-value" id="summaryNights">3</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Выбранных номеров</span>
+                            <span class="summary-value" id="summaryRoomsCount">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Стоимость номеров</span>
+                            <span class="summary-value" id="summaryRoomsPrice">0 ₽</span>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-total">
+                        <span class="total-label">Итого к оплате</span>
+                        <span class="total-price" id="summaryTotalPrice">0 ₽</span>
+                    </div>
+                    
+                    <button class="confirm-booking-btn" id="confirmBookingBtn" disabled>
+                        <i class="fas fa-check-circle"></i>
+                        Подтвердить бронирование
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (такой же как на главной) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Aura Hotels</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="under_construction.html">Отели</a></li>
+                        <li><a href="booking.html" class="active">Номера</a></li>
+                        <li><a href="under_construction.html">Услуги</a></li>
+                        <li><a href="index.html#contact">Контакты</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Поддержка</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:support@aurahotels.ru">Техническая поддержка</a></li>
+                        <li><a href="under_construction.html">Частые вопросы</a></li>
+                        <li><a href="under_construction.html">Политика конфиденциальности</a></li>
+                        <li><a href="under_construction.html">Условия использования</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                        <p><i class="fas fa-envelope"></i> support@aurahotels.ru</p>
+                        <p><i class="fas fa-clock"></i> Круглосуточно, 24/7</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Aura Hotels. Все права защищены.</p>
+                <p>Сайт находится в стадии активной разработки</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="room.js"></script>
