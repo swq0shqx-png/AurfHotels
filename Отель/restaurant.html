@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Hotels - Ресторан "Гармония"</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0B1956;
+            --secondary-color: #5884E7;
+            --accent-color: #5884E7;
+            --text-color: #000000;
+            --white: #ffffff;
+            --gray-light: #ECECEC;
+            --gray-medium: #E3E2E2;
+            --gray-dark: #8A8A8A;
+            --border-radius: 60px;
+            --shadow: 5px 4px 24.2px rgba(0, 0, 0, 0.25);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background: var(--white);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1680px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.70);
+            backdrop-filter: blur(40px);
+            border-bottom-right-radius: var(--border-radius);
+            border-bottom-left-radius: var(--border-radius);
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 150px;
+        }
+
+        .logo {
+            color: var(--text-color);
+            font-size: 36px;
+            font-family: 'Georgia', serif;
+            font-weight: 400;
+            white-space: nowrap;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            font-size: 24px;
+            font-weight: 400;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            opacity: 0.7;
+        }
+
+        .nav-link.active {
+            text-decoration: underline;
+        }
+
+        .nav-dropdown {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .dropdown-icon {
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 259px;
+            padding: 28px;
+            background: rgba(255, 255, 255, 0.95);
+            overflow: hidden;
+            border-radius: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(40px);
+            flex-direction: column;
+            gap: 10px;
+            display: none;
+            z-index: 1001;
+            margin-top: 10px;
+        }
+
+        .nav-dropdown:hover .dropdown-menu {
+            display: flex;
+        }
+
+        .nav-dropdown:hover .dropdown-icon {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-item {
+            color: black;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 10px 0;
+            transition: background-color 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            white-space: nowrap;
+        }
+
+        .account-link {
+            color: var(--text-color);
+            font-size: 24px;
+            font-weight: 400;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .account-link:hover {
+            opacity: 0.7;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-color);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* ===== RESTAURANT CONTENT ===== */
+        .main-content {
+            flex: 1;
+            padding: 140px 0 60px;
+        }
+
+        .restaurant-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .image-section {
+            width: 100%;
+        }
+
+        .restaurant-image {
+            width: 100%;
+            height: auto;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            object-fit: cover;
+        }
+
+        .info-section {
+            padding: 40px;
+        }
+
+        .restaurant-title {
+            font-family: 'Georgia', serif;
+            font-size: 48px;
+            font-weight: 400;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+
+        .restaurant-description {
+            font-size: 20px;
+            color: var(--gray-dark);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .book-button {
+            padding: 18px 40px;
+            background: var(--text-color);
+            color: var(--white);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 40px;
+            display: inline-block;
+        }
+
+        .book-button:hover {
+            background: #333;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .food-formats {
+            background: var(--gray-light);
+            padding: 30px;
+            border-radius: 30px;
+        }
+
+        .formats-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .formats-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .format-item {
+            font-size: 18px;
+            color: var(--gray-dark);
+            line-height: 1.5;
+        }
+
+        .format-time {
+            font-weight: 600;
+            color: var(--text-color);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 36px;
+            cursor: pointer;
+            line-height: 1;
+            color: var(--text-color);
+            transition: var(--transition);
+            padding: 5px;
+        }
+
+        .modal-close:hover {
+            color: #E53935;
+        }
+
+        .modal-title {
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+        .modal-subtitle {
+            font-size: 18px;
+            color: var(--gray-dark);
+            margin-bottom: 30px;
+        }
+
+        .booking-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            width: 100%;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid var(--text-color);
+            border-radius: 30px;
+            font-size: 18px;
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(88, 132, 231, 0.2);
+        }
+
+        .form-group select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='15' height='15' viewBox='0 0 15 15' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M13.3744 13.3744L1 1.00001M13.3744 13.3744H2.76777M13.3744 13.3744V2.76777' stroke='black' stroke-width='2'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 15px;
+        }
+
+        .submit-btn {
+            padding: 15px 30px;
+            background: var(--text-color);
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #333;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 60px 0 30px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 18px;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        .footer-section .contact-info {
+            background: none;
+            box-shadow: none;
+            padding: 0;
+        }
+
+        .footer-section .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+        }
+
+        .footer-section .contact-info i {
+            width: 20px;
+            color: var(--secondary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 10px;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .header-content {
+                gap: 40px;
+            }
+            
+            .nav {
+                gap: 30px;
+            }
+            
+            .restaurant-content {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header {
+                padding: 15px 0;
+            }
+            
+            .nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .restaurant-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .restaurant-title {
+                font-size: 36px;
+            }
+            
+            .restaurant-description {
+                font-size: 18px;
+            }
+            
+            .modal {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .logo {
+                font-size: 28px;
+            }
+            
+            .main-content {
+                padding: 120px 0 40px;
+            }
+            
+            .info-section {
+                padding: 20px 0;
+            }
+            
+            .restaurant-title {
+                font-size: 32px;
+            }
+            
+            .restaurant-description {
+                font-size: 16px;
+            }
+            
+            .book-button {
+                padding: 15px 30px;
+                font-size: 18px;
+                width: 100%;
+            }
+            
+            .format-item {
+                font-size: 16px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-section .contact-info p {
+                justify-content: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .restaurant-title {
+                font-size: 28px;
+            }
+            
+            .modal-title {
+                font-size: 24px;
+            }
+            
+            .modal-subtitle {
+                font-size: 16px;
+            }
+            
+            .form-group input,
+            .form-group select {
+                padding: 12px 15px;
+                font-size: 16px;
+            }
+            
+            .submit-btn {
+                padding: 12px 24px;
+                font-size: 16px;
+            }
+            
+            .footer-links a {
+                font-size: 16px;
+            }
+        }
+
+        /* ===== MOBILE MENU ===== */
+        .nav.mobile-open {
+            display: flex !important;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(40px);
+            padding: 20px;
+            border-bottom-right-radius: 60px;
+            border-bottom-left-radius: 60px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Aura hotels</div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <div class="nav-dropdown">
+                        <a href="#" class="nav-link">Отели</a>
+                        <div class="dropdown-icon">
+                            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                                <path d="M13.3744 13.3744L1 1.00001M13.3744 13.3744H2.76777M13.3744 13.3744V2.76777" stroke="black" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="dropdown-menu">
+                            <a href="under_construction.html" class="dropdown-item">г. Москва</a>
+                            <a href="under_construction.html" class="dropdown-item">г. Санкт-Петербург</a>
+                            <a href="under_construction.html" class="dropdown-item">г. Самара</a>
+                            <a href="under_construction.html" class="dropdown-item">г. Екатеринбург</a>
+                        </div>
+                    </div>
+                    <a href="#" class="nav-link">Номера</a>
+                    <div class="nav-dropdown">
+                        <a href="#" class="nav-link">Услуги</a>
+                        <div class="dropdown-icon">
+                            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                                <path d="M13.3743 13.3744L0.999977 1M13.3743 13.3744V2.76777M13.3743 13.3744H2.76774" stroke="black" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="dropdown-menu">
+                            <a href="under_construction.html" class="dropdown-item">SPA-центр</a>
+                            <a href="under_construction.html" class="dropdown-item">Ресторан</a>
+                            <a href="under_construction.html" class="dropdown-item">Конференц-зал</a>
+                            <a href="under_construction.html" class="dropdown-item">Трансфер</a>
+                        </div>
+                    </div>
+                    <a href="#" class="nav-link">Контакты</a>
+                </nav>
+                <div class="header-right">
+                    <a href="profile.html" class="account-link active">Личный кабинет</a>
+                    <button class="mobile-menu-btn">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="container">
+            <div class="restaurant-content">
+                <div class="image-section">
+                    <img src="images/eeae9a44a388629af030b9a5bdeabe99.jpg" 
+                         alt="Ресторан Гармония" class="restaurant-image">
+                </div>
+                
+                <div class="info-section">
+                    <h1 class="restaurant-title">Ресторан "Гармония"</h1>
+                    
+                    <p class="restaurant-description">
+                        Наш ресторан — это не просто место для ужина, а настоящее гастрономическое путешествие. 
+                        Под руководством шеф-повара с мишленовским опытом мы создаём блюда, которые рассказывают истории. 
+                        Мы соединяем средиземноморские традиции с паназиатскими акцентами, используя только фермерские 
+                        продукты от проверенных локальных поставщиков
+                    </p>
+                    
+                    <button class="book-button" id="bookTableBtn">Забронировать столик</button>
+                    
+                    <div class="food-formats">
+                        <h2 class="formats-title">Форматы питания:</h2>
+                        <div class="formats-list">
+                            <div class="format-item">
+                                <span class="format-time">Шведский стол на завтрак (7:00–11:00)</span> — свежая выпечка, омлеты на заказ, смузи-бар
+                            </div>
+                            <div class="format-item">
+                                <span class="format-time">Бизнес-ланчи (12:00–16:00)</span> — сбалансированные сет-меню
+                            </div>
+                            <div class="format-item">
+                                <span class="format-time">Романтические ужины (18:00–23:00)</span> — приватные кабинеты, специальные десерты
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Aura Hotels</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="under_construction.html">Отели</a></li>
+                        <li><a href="under_construction.html">Номера</a></li>
+                        <li><a href="under_construction.html">Услуги</a></li>
+                        <li><a href="under_construction.html">Контакты</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Поддержка</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:support@aurahotels.ru">Техническая поддержка</a></li>
+                        <li><a href="under_construction.html">Частые вопросы</a></li>
+                        <li><a href="under_construction.html">Политика конфиденциальности</a></li>
+                        <li><a href="under_construction.html">Условия использования</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                        <p><i class="fas fa-envelope"></i> support@aurahotels.ru</p>
+                        <p><i class="fas fa-clock"></i> Круглосуточно, 24/7</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Aura Hotels. Все права защищены.</p>
+                <p>Сайт находится в стадии активной разработки</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h2 class="modal-title">Бронирование столика</h2>
+            <p class="modal-subtitle">Заполните форму для бронирования столика в ресторане "Гармония"</p>
+            
+            <form class="booking-form" id="bookingForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Телефон" required>
+                </div>
+                <div class="form-group">
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <select required>
+                        <option value="">Количество гостей</option>
+                        <option value="1">1 гость</option>
+                        <option value="2">2 гостя</option>
+                        <option value="3">3 гостя</option>
+                        <option value="4">4 гостя</option>
+                        <option value="5">5 гостей</option>
+                        <option value="6">6 гостей</option>
+                        <option value="7+">7+ гостей</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <select required>
+                        <option value="">Время</option>
+                        <option value="7:00">7:00</option>
+                        <option value="8:00">8:00</option>
+                        <option value="9:00">9:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="12:00">12:00</option>
+                        <option value="13:00">13:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                        <option value="17:00">17:00</option>
+                        <option value="18:00">18:00</option>
+                        <option value="19:00">19:00</option>
+                        <option value="20:00">20:00</option>
+                        <option value="21:00">21:00</option>
+                        <option value="22:00">22:00</option>
+                        <option value="23:00">23:00</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Забронировать столик</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('.nav');
+        
+        if (mobileMenuBtn && nav) {
+            mobileMenuBtn.addEventListener('click', function() {
+                nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+                if (nav.style.display === 'flex') {
+                    nav.classList.add('mobile-open');
+                    mobileMenuBtn.classList.add('active');
+                } else {
+                    nav.classList.remove('mobile-open');
+                    mobileMenuBtn.classList.remove('active');
+                }
+            });
+            
+            // Close menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (nav.classList.contains('mobile-open') && 
+                    !nav.contains(e.target) && 
+                    !mobileMenuBtn.contains(e.target)) {
+                    nav.style.display = 'none';
+                    nav.classList.remove('mobile-open');
+                    mobileMenuBtn.classList.remove('active');
+                }
+            });
+        }
+        
+        // Modal
+        const bookTableBtn = document.getElementById('bookTableBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const bookingForm = document.getElementById('bookingForm');
+        
+        if (bookTableBtn && modalOverlay) {
+            // Open modal
+            bookTableBtn.addEventListener('click', () => {
+                modalOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Close modal
+            modalClose.addEventListener('click', () => {
+                modalOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            // Close modal when clicking outside
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) {
+                    modalOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            // Handle form submission
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    // Here you would normally send data to server
+                    alert('Ваша заявка на бронирование отправлена! Мы свяжемся с вами в ближайшее время.');
+                    modalOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                    bookingForm.reset();
+                });
+            }
+        }
+        
+        // Set min date for booking form (today)
+        const dateInput = document.querySelector('input[type="date"]');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+            dateInput.value = today;
+        }
+        
+        // Dropdown menus
+        document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
+            dropdown.addEventListener('mouseenter', () => {
+                const menu = dropdown.querySelector('.dropdown-menu');
+                if (menu) {
+                    menu.style.display = 'flex';
+                    setTimeout(() => {
+                        menu.style.opacity = '1';
+                        menu.style.transform = 'translateY(0)';
+                    }, 10);
+                }
+            });
+            
+            dropdown.addEventListener('mouseleave', () => {
+                const menu = dropdown.querySelector('.dropdown-menu');
+                if (menu) {
+                    menu.style.opacity = '0';
+                    menu.style.transform = 'translateY(-10px)';
+                    setTimeout(() => {
+                        menu.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
