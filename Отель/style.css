@@ -1331,8 +1331,287 @@ a:focus {
 /* Заглушка для шрифта Novelist */
 @font-face {
     font-family: 'Novelist';
-    src: local('Georgia'), local('Times New Roman');
+    src: url('Fonts/Novelist_free.otf') format('opentype');
     font-weight: 400;
     font-style: normal;
+}
+
+/* ===========================
+   HERO PAGE-LOAD ANIMATIONS
+   =========================== */
+@keyframes heroSlideLeft {
+    from { opacity: 0; transform: translateX(-60px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes heroSlideRight {
+    from { opacity: 0; transform: translateX(60px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-text-anim {
+    animation: heroSlideLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-cta-anim {
+    animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+.hero-img-anim {
+    animation: heroSlideRight 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+/* ===========================
+   SCROLL REVEAL
+   =========================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===========================
+   TICKER SECTION
+   =========================== */
+.ticker-section {
+    background: var(--primary-color);
+    padding: 18px 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.ticker-track {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    width: max-content;
+    animation: tickerScroll 28s linear infinite;
+}
+
+.ticker-track:hover { animation-play-state: paused; }
+
+.ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    white-space: nowrap;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.ticker-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+@keyframes tickerScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* ===========================
+   PARTNERS SECTION
+   =========================== */
+.partners {
+    padding: 100px 0 80px;
+    background: var(--primary-color);
+    overflow: hidden;
+}
+
+.partners-title {
+    color: var(--white);
+    font-size: clamp(48px, 6vw, 96px);
+    font-family: 'Novelist', 'Georgia', serif;
+    font-weight: 400;
+    margin-bottom: 16px;
+    line-height: 1.05;
+}
+
+.accent-partners {
+    color: var(--secondary-color);
+}
+
+.partners-subtitle {
+    color: rgba(255,255,255,0.6);
+    font-size: 20px;
+    font-weight: 300;
+    margin-bottom: 60px;
+}
+
+.partners-marquee-wrap {
+    overflow: hidden;
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.partners-marquee {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: max-content;
+    animation: partnersScroll 35s linear infinite;
+}
+
+.partners-marquee--reverse {
+    animation-direction: reverse;
+}
+
+.partners-marquee:hover { animation-play-state: paused; }
+
+.partner-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 36px;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.14);
+    border-radius: 60px;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--white);
+    white-space: nowrap;
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    cursor: default;
+}
+
+.partner-logo:hover {
+    background: rgba(88, 132, 231, 0.2);
+    border-color: var(--secondary-color);
+    transform: translateY(-4px);
+}
+
+.partner-logo i {
+    color: var(--secondary-color);
+    font-size: 18px;
+}
+
+@keyframes partnersScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* ===========================
+   ENHANCED CARD HOVER
+   =========================== */
+.service-card {
+    transform-style: preserve-3d;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+.room-card {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.room-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.13);
+}
+
+.feature-card {
+    transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.75s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+/* ===========================
+   CTA BUTTON PULSE
+   =========================== */
+@keyframes btnPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(11,25,86,0.35); }
+    50%       { box-shadow: 0 0 0 12px rgba(11,25,86,0); }
+}
+
+.cta-button {
+    animation: btnPulse 2.5s ease-in-out 1.5s infinite;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* ===========================
+   RESTAURANT GRID FIX
+   =========================== */
+.restaurant {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+@media (max-width: 1200px) {
+    .restaurant { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .restaurant { grid-template-columns: 1fr; gap: 20px; }
+    .partners { padding: 70px 0 60px; }
+    .partner-logo { font-size: 18px; padding: 14px 24px; }
+    .ticker-item { font-size: 14px; letter-spacing: 2px; }
+}
+
+/* ===========================
+   CONTACT MAP BORDER
+   =========================== */
+.contact-map iframe {
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+/* ===========================
+   SMOOTH HEADER TRANSITION
+   =========================== */
+.header {
+    transition: transform 0.4s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header.hidden {
+    transform: translateY(-110%);
+}
+
+.header.scrolled {
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.12);
+}
+
+/* ===========================
+   SECTION TITLES UNDERLINE
+   =========================== */
+.why-aura .section-title::after,
+.services .section-title::after,
+.faq .section-title::after,
+.rooms .section-title::after,
+.contact .section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: var(--secondary-color);
+    margin-top: 12px;
+    transition: width 0.5s ease;
+}
+
+.why-aura .section-title.visible::after,
+.services .section-title.visible::after,
+.faq .section-title.visible::after,
+.rooms .section-title.visible::after,
+.contact .section-title.visible::after {
+    width: 160px;
 }
 
