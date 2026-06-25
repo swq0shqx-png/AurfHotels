@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aura Hotels - Ваша атмосфера комфорта</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
    <!-- Header -->
@@ -62,26 +62,40 @@
     <!-- Hero Section -->
     <section class="hero" id="hero">
         <div class="hero-content">
-            <div class="text-content">
+            <div class="text-content hero-text-anim">
                 <h1 class="hero-title">Aura Hotels</h1>
                 <h2 class="hero-subtitle">Ваша атмосфера комфорта</h2>
             </div>
-            <div class="cta-section">
-                <p class="hero-description">Вернем гармонию вашему ритму жизни</p>
+            <div class="cta-section hero-cta-anim">
+                <p class="hero-description">Вернём гармонию вашему ритму жизни</p>
                 <a href="in_development.html" class="cta-button">Выбрать номер</a>
             </div>
         </div>
-        <div class="hero-image">
-            <img src="C:\Users\Саша\OneDrive\Рабочий стол\Отель\images\mane page.jpg" alt="Роскошный номер Aura Hotels">
+        <div class="hero-image hero-img-anim">
+            <img src="images/mane page.jpg" alt="Роскошный номер Aura Hotels">
         </div>
     </section>
 
+    <!-- TICKER -->
+    <div class="ticker-section" aria-hidden="true">
+        <div class="ticker-track" id="tickerTrack">
+            <div class="ticker-item"><span class="ticker-dot"></span>БЕЗУПРЕЧНЫЙ СЕРВИС</div>
+            <div class="ticker-item"><span class="ticker-dot"></span>SPA &amp; WELLNESS</div>
+            <div class="ticker-item"><span class="ticker-dot"></span>РЕСТОРАН «ГАРМОНИЯ»</div>
+            <div class="ticker-item"><span class="ticker-dot"></span>КОНФЕРЕНЦ-ЗАЛЫ</div>
+            <div class="ticker-item"><span class="ticker-dot"></span>ТРАНСФЕР 24/7</div>
+            <div class="ticker-item"><span class="ticker-dot"></span>ПАНОРАМНЫЕ ВИДЫ</div>
+            <div class="ticker-item"><span class="ticker-dot"></span>БЕСПЛАТНЫЙ WI-FI</div>
+            <div class="ticker-item"><span class="ticker-dot"></span>РАЗМЕЩЕНИЕ С ПИТОМЦАМИ</div>
+        </div>
+    </div>
+
     <!-- Why Aura Section -->
-    <section class="why-aura">
+    <section class="why-aura" id="about">
         <div class="container">
             <h2 class="section-title">Почему <span class="accent">Aura?</span></h2>
             <div class="features-grid">
-                <div class="feature-card">
+                <div class="feature-card reveal">
                     <div class="feature-content">
                         <div class="feature-header">
                             <span class="feature-number">01</span>
@@ -90,8 +104,8 @@
                         <p class="feature-description">Мы думаем о каждой детали — от аромата в лобби до качества постельного белья, чтобы ваш отдых был идеальным</p>
                     </div>
                 </div>
-                <div class="feature-card image-card">
-                    <img src="C:\Users\Саша\OneDrive\Рабочий стол\Отель\images\advantages.png" alt="Гармония пространства" class="feature-bg">
+                <div class="feature-card image-card reveal" style="transition-delay:0.15s">
+                    <img src="images/advantages.png" alt="Гармония пространства" class="feature-bg">
                     <div class="feature-content">
                         <div class="feature-header">
                             <span class="feature-number">02</span>
@@ -100,7 +114,7 @@
                         <p class="feature-description">Дизайн наших номеров создан для вашего расслабления. Минимализм, натуральные материалы и панорамные окна создают ощущение полного умиротворения</p>
                     </div>
                 </div>
-                <div class="feature-card">
+                <div class="feature-card reveal" style="transition-delay:0.3s">
                     <div class="feature-content">
                         <div class="feature-header">
                             <span class="feature-number">03</span>
@@ -116,21 +130,21 @@
     <!-- Services Section -->
     <section class="services" id="services">
         <div class="container">
-            <h2 class="section-title">Услуги</h2>
+            <h2 class="section-title reveal">Услуги</h2>
             <div class="restaurant">
-                <div class="service-card primary">
-                    <a href="restaurant.html" class="service-title">Ресторан "Гармония"</a>
+                <div class="service-card primary reveal">
+                    <a href="restaurant.html" class="service-title">Ресторан «Гармония»</a>
                     <p class="service-description">Авторская кухня от нашего шеф-повара. Свежие продукты, сбалансированное меню и изысканный вкус в каждой тарелке</p>
                 </div>
-                <div class="service-card outline">
+                <div class="service-card outline reveal" style="transition-delay:0.12s">
                     <h3 class="service-title">СПА и Wellness</h3>
                     <p class="service-description">Полное расслабление для тела и духа. Массажи, бассейн, хаммам и профессиональные уходовые процедуры</p>
                 </div>
-                <div class="service-card primary">
+                <div class="service-card primary reveal" style="transition-delay:0.24s">
                     <h3 class="service-title">Конференц-залы</h3>
                     <p class="service-description">Проведите ваше мероприятие на высшем уровне. Современное оборудование и индивидуальный подход к организации</p>
                 </div>
-                <div class="service-card outline">
+                <div class="service-card outline reveal" style="transition-delay:0.36s">
                     <h3 class="service-title">Трансфер и паркинг</h3>
                     <p class="service-description">Встретим в аэропорту и обеспечим комфортную парковку. Ваше путешествие начинается с нами.</p>
                 </div>
@@ -141,7 +155,7 @@
     <!-- FAQ Section -->
     <section class="faq">
         <div class="container">
-            <h2 class="section-title">FAQ'S</h2>
+            <h2 class="section-title reveal">FAQ'S</h2>
             <div class="faq-list">
                 <!-- Question 1 -->
                 <div class="faq-item">
@@ -221,11 +235,11 @@
     <!-- Rooms Section -->
     <section class="rooms" id="rooms">
         <div class="container">
-            <h2 class="section-title">Каталог номеров</h2>
+            <h2 class="section-title reveal">Каталог номеров</h2>
             <div class="rooms-grid">
-                <div class="room-card">
+                <div class="room-card reveal">
                     <div class="room-image">
-                        <img src="C:\Users\Саша\OneDrive\Рабочий стол\Отель\images\hotel room base.jpg" alt="Стандарт номер">
+                        <img src="images/hotel room base.jpg" alt="Стандарт номер">
                     </div>
                     <div class="room-content">
                         <h3 class="room-title">Стандарт</h3>
@@ -233,9 +247,9 @@
                         <button class="room-button">Подробнее про номер</button>
                     </div>
                 </div>
-                <div class="room-card">
+                <div class="room-card reveal" style="transition-delay:0.15s">
                     <div class="room-image">
-                        <img src="C:\Users\Саша\OneDrive\Рабочий стол\Отель\images\hotel room comfort.jpg" alt="Комфорт номер">
+                        <img src="images/hotel room comfort.jpg" alt="Комфорт номер">
                     </div>
                     <div class="room-content">
                         <h3 class="room-title">Комфорт</h3>
@@ -243,9 +257,9 @@
                         <button class="room-button">Подробнее про номер</button>
                     </div>
                 </div>
-                <div class="room-card">
+                <div class="room-card reveal" style="transition-delay:0.3s">
                     <div class="room-image">
-                        <img src="C:\Users\Саша\OneDrive\Рабочий стол\Отель\images\hotel rome luxury.jpg" alt="Люкс номер">
+                        <img src="images/hotel rome luxury.jpg" alt="Люкс номер">
                     </div>
                     <div class="room-content">
                         <h3 class="room-title">Люкс с гостиной зоной</h3>
@@ -286,6 +300,46 @@
         </div>
     </div>
 </section>
+
+    <!-- Partners Section -->
+    <section class="partners" id="partners">
+        <div class="container">
+            <h2 class="section-title partners-title reveal">С нами<br><span class="accent-partners">сотрудничают</span></h2>
+            <p class="partners-subtitle reveal">Нам доверяют ведущие мировые бренды и компании</p>
+        </div>
+
+        <!-- Marquee row 1 — forward -->
+        <div class="partners-marquee-wrap">
+            <div class="partners-marquee" id="marquee1">
+                <div class="partner-logo"><i class="fas fa-plane"></i>&nbsp; Aeroflot</div>
+                <div class="partner-logo"><i class="fas fa-gem"></i>&nbsp; LVMH</div>
+                <div class="partner-logo"><i class="fas fa-credit-card"></i>&nbsp; Visa</div>
+                <div class="partner-logo"><i class="fas fa-hotel"></i>&nbsp; Marriott</div>
+                <div class="partner-logo"><i class="fas fa-star"></i>&nbsp; Four Seasons</div>
+                <div class="partner-logo"><i class="fas fa-spa"></i>&nbsp; Clarins</div>
+                <div class="partner-logo"><i class="fas fa-plane"></i>&nbsp; Emirates</div>
+                <div class="partner-logo"><i class="fas fa-utensils"></i>&nbsp; Michelin</div>
+                <div class="partner-logo"><i class="fas fa-wine-glass-alt"></i>&nbsp; Hennessy</div>
+                <div class="partner-logo"><i class="fas fa-concierge-bell"></i>&nbsp; Hilton</div>
+            </div>
+        </div>
+
+        <!-- Marquee row 2 — reverse -->
+        <div class="partners-marquee-wrap">
+            <div class="partners-marquee partners-marquee--reverse" id="marquee2">
+                <div class="partner-logo"><i class="fas fa-credit-card"></i>&nbsp; MasterCard</div>
+                <div class="partner-logo"><i class="fas fa-hotel"></i>&nbsp; InterContinental</div>
+                <div class="partner-logo"><i class="fas fa-plane"></i>&nbsp; S7 Airlines</div>
+                <div class="partner-logo"><i class="fas fa-spa"></i>&nbsp; L'Occitane</div>
+                <div class="partner-logo"><i class="fas fa-star"></i>&nbsp; Waldorf Astoria</div>
+                <div class="partner-logo"><i class="fas fa-gem"></i>&nbsp; Cartier</div>
+                <div class="partner-logo"><i class="fas fa-hotel"></i>&nbsp; Hyatt</div>
+                <div class="partner-logo"><i class="fas fa-wine-glass-alt"></i>&nbsp; Moët &amp; Chandon</div>
+                <div class="partner-logo"><i class="fas fa-concierge-bell"></i>&nbsp; Accor</div>
+                <div class="partner-logo"><i class="fas fa-car"></i>&nbsp; Mercedes-Benz</div>
+            </div>
+        </div>
+    </section>
 
      <!-- Footer -->
     <footer class="footer">
@@ -334,9 +388,7 @@
             </div>
         </div>
     </footer>
-    <script src="restaurant.js"></script>
-    <script src="profile.js"></script>
-    <script src="profile.html"></script>
+    <script src="script.js"></script>
 </body>
 </html>
 
